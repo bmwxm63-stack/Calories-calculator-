@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Calories Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        width: 350px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calories Calculator</h2>
+
+    <label>Age</label>
+    <input type="number" id="age">
+
+    <label>Gender</label>
+    <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <label>Weight (kg)</label>
+    <input type="number" id="weight">
+
+    <label>Height (cm)</label>
+    <input type="number" id="height">
+
+    <label>Activity Level</label>
+    <select id="activity">
+        <option value="1.2">Sedentary</option>
+        <option value="1.375">Light Exercise</option>
+        <option value="1.55">Moderate Exercise</option>
+        <option value="1.725">Heavy Exercise</option>
+    </select>
+
+    <button onclick="calculateCalories()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateCalories() {
+
+    let age = parseFloat(document.getElementById("age").value);
+    let weight = parseFloat(document.getElementById("weight").value);
+    let height = parseFloat(document.getElementById("height").value);
+    let gender = document.getElementById("gender").value;
+    let activity = parseFloat(document.getElementById("activity").value);
+
+    let bmr;
+
+    if (gender === "male") {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+    } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+    }
+
+    let calories = Math.round(bmr * activity);
+
+    document.getElementById("result").innerHTML =
+        "Your daily calorie requirement is <br><h2>" +
+        calories +
+        " kcal/day</h2>";
+}
+</script>
+
+</body>
+</html>
